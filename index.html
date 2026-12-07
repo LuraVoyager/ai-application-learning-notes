@@ -37,24 +37,28 @@
           <span class="nav-index">01</span>
           <span>核心概念</span>
         </a>
-        <a class="nav-link" href="#tools">
+        <a class="nav-link" href="#skillhub">
           <span class="nav-index">02</span>
+          <span>SkillHub</span>
+        </a>
+        <a class="nav-link" href="#tools">
+          <span class="nav-index">03</span>
           <span>工具与链接</span>
         </a>
         <a class="nav-link" href="#assignment">
-          <span class="nav-index">03</span>
+          <span class="nav-index">04</span>
           <span>GitHub 作业</span>
         </a>
         <a class="nav-link" href="#discussion">
-          <span class="nav-index">04</span>
+          <span class="nav-index">05</span>
           <span>深入讨论</span>
         </a>
         <a class="nav-link" href="#roadmap">
-          <span class="nav-index">05</span>
+          <span class="nav-index">06</span>
           <span>自主拓展</span>
         </a>
         <a class="nav-link" href="#review">
-          <span class="nav-index">06</span>
+          <span class="nav-index">07</span>
           <span>学习复盘</span>
         </a>
       </nav>
@@ -107,7 +111,7 @@
             <a class="button button-ghost" href="#assignment">打开作业工作台</a>
           </div>
           <div class="hero-meta">
-            <span><strong>06</strong> 个知识模块</span>
+            <span><strong>07</strong> 个知识模块</span>
             <span><strong>03</strong> 类核心工具</span>
             <span><strong>01</strong> 个研究闭环</span>
           </div>
@@ -202,8 +206,8 @@
             <h2>核心概念，不背定义，理解边界</h2>
           </div>
           <p>
-            点击概念卡片查看“一句话解释、判断问题与应用检查”。学习目标是知道一个概念解决什么问题，
-            以及在什么条件下会失效。
+            点击概念卡片查看“如何工作、具体案例、失效边界、判断问题与应用检查”。学习目标是知道
+            一个概念解决什么问题，以及它为什么有效、在什么条件下会失效。
           </p>
         </div>
 
@@ -213,7 +217,7 @@
           <button class="filter-button" type="button" data-filter="method">方法</button>
           <button class="filter-button" type="button" data-filter="engineering">工程</button>
           <button class="filter-button" type="button" data-filter="governance">治理</button>
-          <span class="filter-result" id="filterResult">8 个概念</span>
+          <span class="filter-result" id="filterResult">9 个概念</span>
         </div>
 
         <div class="concept-layout">
@@ -234,10 +238,175 @@
         </div>
       </section>
 
+      <section class="section skillhub-section" id="skillhub" data-section>
+        <div class="section-heading split-heading">
+          <div>
+            <span class="section-kicker">02 / SKILLHUB</span>
+            <h2>让 Agent 按专业流程做事</h2>
+          </div>
+          <p>
+            Skill 不是又一段长提示词，而是把某类任务的步骤、资料、模板与脚本封装成可复用目录。
+            Agent 先看轻量摘要，命中任务后再读取完整流程。
+          </p>
+        </div>
+
+        <div class="skillhub-layout">
+          <article class="skillhub-definition">
+            <div class="skillhub-badge">
+              <span>AGENT SKILL</span>
+              <span>FILE-BASED CAPABILITY</span>
+            </div>
+            <h3>从“每次解释一遍”<br>到“加载一份专业手册”。</h3>
+            <p>
+              SkillHub 是面向 Agent 的 Skill 社区与注册中心，支持发现、安装、发布、版本管理和安全审核。
+              一个 Skill 用 SKILL.md 描述任务，用 references、assets 和 scripts 提供按需资源与确定性执行。
+            </p>
+            <div class="skillhub-formula">
+              <span>专业能力</span>
+              <b>流程</b><i>+</i><b>资料</b><i>+</i><b>脚本</b><i>+</i><b>验收</b>
+            </div>
+          </article>
+
+          <div class="skillhub-steps">
+            <article class="skillhub-step">
+              <span>01 / PACKAGE</span>
+              <h3>封装流程</h3>
+              <p>把稳定步骤、术语、输出格式和失败处理写进 SKILL.md，长资料与模板拆到子目录。</p>
+            </article>
+            <article class="skillhub-step">
+              <span>02 / ROUTE</span>
+              <h3>匹配任务</h3>
+              <p>Agent 启动时只读取 slug、summary 等元数据，用足够明确的描述判断是否命中。</p>
+            </article>
+            <article class="skillhub-step">
+              <span>03 / LOAD</span>
+              <h3>按需加载</h3>
+              <p>命中后读取完整 SKILL.md；只有任务真正需要时才访问参考文件、模板或脚本。</p>
+            </article>
+            <article class="skillhub-step">
+              <span>04 / VERIFY</span>
+              <h3>执行验收</h3>
+              <p>按 Skill 中的检查项验证结果，格式校验和链接检查优先交给脚本，而不是让模型目测。</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="skillhub-detail">
+          <article class="skill-layer-card">
+            <div class="skill-detail-head">
+              <span>PROGRESSIVE DISCLOSURE</span>
+              <strong>三层上下文</strong>
+            </div>
+            <p class="skill-detail-lead">
+              渐进式披露的价值，是让大量能力可被发现，而无关内容不提前占用上下文。
+            </p>
+            <div class="skill-layer-list">
+              <div class="skill-layer-item">
+                <em>L1</em>
+                <div><strong>元数据</strong><span>slug / summary / version</span></div>
+                <b>始终可见</b>
+              </div>
+              <div class="skill-layer-item">
+                <em>L2</em>
+                <div><strong>核心指令</strong><span>SKILL.md 工作流与边界</span></div>
+                <b>命中后加载</b>
+              </div>
+              <div class="skill-layer-item">
+                <em>L3+</em>
+                <div><strong>资源与代码</strong><span>references / assets / scripts</span></div>
+                <b>按需访问</b>
+              </div>
+            </div>
+            <div class="skill-role-grid">
+              <span><b>Prompt</b> 本轮任务</span>
+              <span><b>Memory</b> 长期规则</span>
+              <span><b>RAG</b> 事实证据</span>
+              <span><b>Tool / MCP</b> 执行动作</span>
+              <span><b>Skill</b> 专业流程</span>
+              <span><b>Agent</b> 决策闭环</span>
+            </div>
+          </article>
+
+          <article class="skill-file-card">
+            <div class="skill-file-bar">
+              <span><i></i><i></i><i></i></span>
+              <strong>note-refiner / SKILL.md</strong>
+              <span>UTF-8</span>
+            </div>
+            <pre><code>---
+slug: note-refiner
+displayName: 技术笔记细化器
+version: 1.0.0
+summary: 细化 AI 技术笔记并检查链接。
+license: MIT
+---
+
+# 技术笔记细化器
+
+## 工作流
+1. 读取目标笔记与相邻文档。
+2. 识别缺失、重复和过时内容。
+3. 补充原理、案例、边界与练习。
+4. 运行 scripts/check_links.py。
+5. 无法核实时标记“待验证”。
+
+## 输出
+- 修改后的 Markdown
+- 变更摘要
+- 验证结果与剩余风险</code></pre>
+            <div class="skill-file-foot">
+              <span>slug 全网唯一</span>
+              <span>版本使用 SemVer</span>
+              <span>发布前 dry-run</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="skillhub-publish">
+          <div class="skill-publish-copy">
+            <span class="section-kicker">PUBLISH WITH SKILLHUB</span>
+            <h3>从本地能力包到可复用 Skill</h3>
+            <p>
+              参考 SkillHub 官网流程：完成账号与实名认证，创建 API Token，登录 CLI，
+              补齐平台字段后先预检、再发布。更新时保持 slug 不变并提升 version。
+            </p>
+            <div class="skillhub-links">
+              <a href="https://skillhub.cn/" target="_blank" rel="noreferrer">SkillHub 官网 ↗</a>
+              <a href="https://skillhub.cn/tutorials" target="_blank" rel="noreferrer">发布指南 ↗</a>
+              <a href="https://github.com/iflytek/skillhub" target="_blank" rel="noreferrer">Skill 协议 ↗</a>
+            </div>
+          </div>
+          <div class="skill-publish-steps">
+            <article>
+              <span>01</span>
+              <div><strong>补齐字段</strong><p>slug、displayName、version、summary、license。</p></div>
+            </article>
+            <article>
+              <span>02</span>
+              <div><strong>本地预检</strong><p><code>skillhub publish ./my-skill --dry-run</code></p></div>
+            </article>
+            <article>
+              <span>03</span>
+              <div><strong>提交审核</strong><p>使用 changelog 说明本次真实变更。</p></div>
+            </article>
+            <article>
+              <span>04</span>
+              <div><strong>验证上线</strong><p>个人中心确认审核状态，不只检查命令返回值。</p></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="skillhub-warning">
+          <strong>使用边界：</strong>
+          Skill 可以包含可执行脚本和外部资源，必须像安装软件一样审查来源、文件、权限、网络访问与敏感数据。
+          平台安全审核不能替代使用者自己的测试和责任判断。
+        </div>
+      </section>
+
       <section class="section" id="tools" data-section>
         <div class="section-heading split-heading">
           <div>
-            <span class="section-kicker">02 / TOOLCHAIN</span>
+            <span class="section-kicker">03 / TOOLCHAIN</span>
             <h2>DeepSeek × Codex × GitHub</h2>
           </div>
           <p>
@@ -328,6 +497,7 @@
               <button class="active" type="button" role="tab" aria-selected="true" data-prompt="research">研究追问</button>
               <button type="button" role="tab" aria-selected="false" data-prompt="build">项目实现</button>
               <button type="button" role="tab" aria-selected="false" data-prompt="review">批判复盘</button>
+              <button type="button" role="tab" aria-selected="false" data-prompt="skill">Skill 设计</button>
             </div>
           </div>
           <div class="prompt-content">
@@ -343,7 +513,7 @@
       <section class="section assignment-section" id="assignment" data-section>
         <div class="section-heading split-heading">
           <div>
-            <span class="section-kicker">03 / GITHUB ASSIGNMENT</span>
+            <span class="section-kicker">04 / GITHUB ASSIGNMENT</span>
             <h2>研究方向问题深入探讨</h2>
           </div>
           <p>
@@ -484,7 +654,7 @@
       <section class="section section-dark" id="discussion" data-section>
         <div class="section-heading split-heading dark-heading">
           <div>
-            <span class="section-kicker">04 / DEEP DISCUSSION</span>
+            <span class="section-kicker">05 / DEEP DISCUSSION</span>
             <h2>不只回答“是什么”，继续追问“为什么”</h2>
           </div>
           <p>
@@ -533,7 +703,7 @@
       <section class="section" id="roadmap" data-section>
         <div class="section-heading split-heading">
           <div>
-            <span class="section-kicker">05 / SELF EXTENSION</span>
+            <span class="section-kicker">06 / SELF EXTENSION</span>
             <h2>下一步拓展：从单点使用到系统能力</h2>
           </div>
           <p>
@@ -605,7 +775,7 @@
         <div class="glossary-strip">
           <span>继续认识</span>
           <div>
-            <b>多模态</b><b>微调</b><b>向量数据库</b><b>MCP</b><b>模型评估</b><b>人机协同</b><b>AI 产品化</b>
+            <b>多模态</b><b>微调</b><b>向量数据库</b><b>MCP</b><b>Agent Skills</b><b>SkillHub</b><b>模型评估</b><b>人机协同</b><b>AI 产品化</b>
           </div>
         </div>
       </section>
@@ -613,7 +783,7 @@
       <section class="section review-section" id="review" data-section>
         <div class="section-heading split-heading">
           <div>
-            <span class="section-kicker">06 / REVIEW</span>
+            <span class="section-kicker">07 / REVIEW</span>
             <h2>用一句话完成本轮复盘</h2>
           </div>
           <p>
@@ -660,6 +830,11 @@
             <a href="https://docs.github.com/zh/issues/tracking-your-work-with-issues/using-issues/creating-an-issue" target="_blank" rel="noreferrer">
               <span>GitHub Docs</span>
               <strong>创建议题指南</strong>
+              <i>↗</i>
+            </a>
+            <a href="https://skillhub.cn/" target="_blank" rel="noreferrer">
+              <span>SkillHub</span>
+              <strong>Agent Skills 社区</strong>
               <i>↗</i>
             </a>
           </div>

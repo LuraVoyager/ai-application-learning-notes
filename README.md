@@ -16,9 +16,10 @@ python -m http.server 8000
 
 ## 主要功能
 
-- 8 个人工智能应用核心概念，支持按类别筛选。
+- 9 个人工智能应用核心概念，支持按类别筛选，并补充“如何工作、具体案例、失效边界”。
+- SkillHub 专题：Skill 渐进式披露、目录结构、发布字段、审核与安全边界。
 - DeepSeek、Codex 与 GitHub 的职责说明和官方入口。
-- 可复制的 DeepSeek、Codex 与审稿提示词。
+- 可复制的 DeepSeek、Codex、审稿与 Skill 设计提示词。
 - 可填写、自动保存、导出 Markdown、生成 GitHub Issue 的研究作业工作台。
 - 问题深入讨论范例、四周自主拓展清单与学习复盘。
 - 深浅主题、移动端导航、阅读进度与打印样式。
@@ -45,3 +46,6 @@ python -m http.server 8000
 - [OpenAI Codex 官方文档](https://developers.openai.com/codex/)
 - [DeepSeek 官方网站](https://www.deepseek.com/)
 - [GitHub：创建议题](https://docs.github.com/zh/issues/tracking-your-work-with-issues/using-issues/creating-an-issue)
+- [SkillHub 官网](https://skillhub.cn/)
+- [SkillHub 使用与发布指南](https://skillhub.cn/tutorials)
+- [SkillHub 开源仓库与 Skill 协议](https://github.com/iflytek/skillhub)
