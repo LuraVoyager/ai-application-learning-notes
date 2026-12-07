@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="人工智能应用学习笔记：概念、工具、研究与 GitHub 作业工作台。">
+  <meta name="theme-color" content="#171a16">
+  <title>AI 应用学习手记 · Applied AI Notes</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="reading-progress" aria-hidden="true"><span id="readingProgress"></span></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="学习笔记导航">
+      <div class="sidebar-head">
+        <a class="brand" href="#overview" aria-label="返回网站首页">
+          <span class="brand-mark">AI</span>
+          <span>
+            <strong>应用学习手记</strong>
+            <small>APPLIED AI NOTES</small>
+          </span>
+        </a>
+        <button class="icon-button sidebar-close" id="sidebarClose" type="button" aria-label="关闭导航">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="main-nav">
+        <p class="nav-label">学习目录</p>
+        <a class="nav-link active" href="#overview">
+          <span class="nav-index">00</span>
+          <span>学习概览</span>
+        </a>
+        <a class="nav-link" href="#concepts">
+          <span class="nav-index">01</span>
+          <span>核心概念</span>
+        </a>
+        <a class="nav-link" href="#tools">
+          <span class="nav-index">02</span>
+          <span>工具与链接</span>
+        </a>
+        <a class="nav-link" href="#assignment">
+          <span class="nav-index">03</span>
+          <span>GitHub 作业</span>
+        </a>
+        <a class="nav-link" href="#discussion">
+          <span class="nav-index">04</span>
+          <span>深入讨论</span>
+        </a>
+        <a class="nav-link" href="#roadmap">
+          <span class="nav-index">05</span>
+          <span>自主拓展</span>
+        </a>
+        <a class="nav-link" href="#review">
+          <span class="nav-index">06</span>
+          <span>学习复盘</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="mini-progress-card">
+          <div class="mini-progress-copy">
+            <span>作业完成度</span>
+            <strong id="sidebarProgressText">0%</strong>
+          </div>
+          <div class="mini-progress-track">
+            <span id="sidebarProgressBar"></span>
+          </div>
+          <a href="#assignment">继续整理研究作业 <span aria-hidden="true">↗</span></a>
+        </div>
+        <p>个人知识库 · v1.0<br>更新于 <span id="currentDate">2026.12</span></p>
+      </div>
+    </aside>
+
+    <button class="sidebar-scrim" id="sidebarScrim" type="button" aria-label="关闭导航"></button>
+
+    <main>
+      <header class="mobile-header">
+        <button class="icon-button" id="menuButton" type="button" aria-label="打开导航" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <a class="mobile-brand" href="#overview"><span>AI</span> 应用学习手记</a>
+        <button class="theme-toggle compact" type="button" aria-label="切换深浅主题" data-theme-toggle>
+          <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5 8.5 8.5 0 1 0 20.5 15.2Z"/></svg>
+        </button>
+      </header>
+
+      <section class="hero section" id="overview" data-section>
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="status-dot"></span>
+            人工智能应用 · 个人学习知识库
+          </div>
+          <h1>从会用工具，<br>到会<span>定义问题</span>。</h1>
+          <p class="hero-lead">
+            这里记录我对人工智能应用的理解、工具协作方式，以及一次面向研究方向的深入追问。
+            重点不是收藏答案，而是建立一条从问题到证据、从作品到反思的学习路径。
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#concepts">
+              开始学习
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </a>
+            <a class="button button-ghost" href="#assignment">打开作业工作台</a>
+          </div>
+          <div class="hero-meta">
+            <span><strong>06</strong> 个知识模块</span>
+            <span><strong>03</strong> 类核心工具</span>
+            <span><strong>01</strong> 个研究闭环</span>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="人工智能应用知识关系示意图">
+          <div class="visual-topline">
+            <span>KNOWLEDGE MAP</span>
+            <span>LIVE</span>
+          </div>
+          <div class="orbit-stage">
+            <span class="orbit orbit-one"></span>
+            <span class="orbit orbit-two"></span>
+            <span class="orbit orbit-three"></span>
+            <div class="orbit-core">
+              <span>应用</span>
+              <strong>AI</strong>
+              <small>价值落地</small>
+            </div>
+            <span class="orbit-node node-problem">问题</span>
+            <span class="orbit-node node-data">数据</span>
+            <span class="orbit-node node-model">模型</span>
+            <span class="orbit-node node-workflow">工作流</span>
+            <span class="orbit-node node-eval">评估</span>
+            <span class="orbit-node node-trust">可信</span>
+          </div>
+          <div class="visual-formula">
+            <span>应用价值</span>
+            <div>
+              <b>场景</b><i>×</i><b>数据</b><i>×</i><b>模型</b><i>×</i><b>流程</b><i>×</i><b>可信</b>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section intro-section" aria-labelledby="learning-path-title">
+        <div class="section-heading split-heading">
+          <div>
+            <span class="section-kicker">LEARNING LOGIC</span>
+            <h2 id="learning-path-title">我如何理解“人工智能应用”</h2>
+          </div>
+          <p>
+            它不只是调用一个模型，而是把模型能力嵌入真实任务：理解场景、组织数据、设计交互、
+            衡量结果，并为错误设置兜底机制。
+          </p>
+        </div>
+
+        <div class="learning-path">
+          <article class="path-card">
+            <span class="path-number">01</span>
+            <div class="path-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            </div>
+            <h3>定义问题</h3>
+            <p>先判断任务是否值得由 AI 完成，明确使用者、输入、输出与成功标准。</p>
+            <span class="path-key">USER · TASK · VALUE</span>
+          </article>
+          <article class="path-card">
+            <span class="path-number">02</span>
+            <div class="path-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="8"/></svg>
+            </div>
+            <h3>组合能力</h3>
+            <p>把模型、知识库、工具调用和人工审核组合成可执行的工作流。</p>
+            <span class="path-key">MODEL · DATA · TOOL</span>
+          </article>
+          <article class="path-card">
+            <span class="path-number">03</span>
+            <div class="path-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>
+            </div>
+            <h3>验证效果</h3>
+            <p>以真实任务而不是“感觉不错”来评价准确性、效率、体验与风险。</p>
+            <span class="path-key">EVAL · ITERATE · PROVE</span>
+          </article>
+          <article class="path-card">
+            <span class="path-number">04</span>
+            <div class="path-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+            <h3>形成启发</h3>
+            <p>解释结果为何发生、何时失效，并把一次实践沉淀为可复用的方法。</p>
+            <span class="path-key">REFLECT · TRANSFER</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="concepts" data-section>
+        <div class="section-heading split-heading">
+          <div>
+            <span class="section-kicker">01 / CORE CONCEPTS</span>
+            <h2>核心概念，不背定义，理解边界</h2>
+          </div>
+          <p>
+            点击概念卡片查看“一句话解释、判断问题与应用检查”。学习目标是知道一个概念解决什么问题，
+            以及在什么条件下会失效。
+          </p>
+        </div>
+
+        <div class="concept-toolbar" role="group" aria-label="按类别筛选概念">
+          <button class="filter-button active" type="button" data-filter="all">全部</button>
+          <button class="filter-button" type="button" data-filter="base">基础</button>
+          <button class="filter-button" type="button" data-filter="method">方法</button>
+          <button class="filter-button" type="button" data-filter="engineering">工程</button>
+          <button class="filter-button" type="button" data-filter="governance">治理</button>
+          <span class="filter-result" id="filterResult">8 个概念</span>
+        </div>
+
+        <div class="concept-layout">
+          <div class="concept-grid" id="conceptGrid">
+            <!-- Concept cards are rendered by app.js -->
+          </div>
+          <aside class="concept-detail" id="conceptDetail" aria-live="polite">
+            <!-- Active concept details are rendered by app.js -->
+          </aside>
+        </div>
+
+        <div class="concept-note">
+          <div class="note-mark">!</div>
+          <p>
+            <strong>重要提醒：</strong>模型能力越强，越需要关注上下文质量、评估方法与责任边界。
+            “能生成”不等于“可用于决策”。
+          </p>
+        </div>
+      </section>
+
+      <section class="section" id="tools" data-section>
+        <div class="section-heading split-heading">
+          <div>
+            <span class="section-kicker">02 / TOOLCHAIN</span>
+            <h2>DeepSeek × Codex × GitHub</h2>
+          </div>
+          <p>
+            三者不是互相替代，而是承担不同任务：探索与推理、实现与验证、版本化协作与提交。
+            下面的官方入口便于随时回到一手资料。
+          </p>
+        </div>
+
+        <div class="tool-grid">
+          <article class="tool-card tool-deepseek">
+            <div class="tool-card-top">
+              <div class="tool-logo">DS</div>
+              <span class="tool-role">探索与推理</span>
+            </div>
+            <h3>DeepSeek</h3>
+            <p>适合梳理问题、形成假设、比较观点，以及向研究设计发起第一轮追问。</p>
+            <div class="tool-tags">
+              <span>问题拆解</span><span>资料理解</span><span>研究假设</span>
+            </div>
+            <div class="tool-links">
+              <a href="https://www.deepseek.com/" target="_blank" rel="noreferrer">官方网站 ↗</a>
+              <a href="https://chat.deepseek.com/" target="_blank" rel="noreferrer">网页版对话 ↗</a>
+            </div>
+          </article>
+
+          <article class="tool-card tool-codex">
+            <div class="tool-card-top">
+              <div class="tool-logo">CX</div>
+              <span class="tool-role">实现与验证</span>
+            </div>
+            <h3>Codex</h3>
+            <p>适合把研究设想转化为网站、脚本或数据分析流程，并通过实际运行检查结果。</p>
+            <div class="tool-tags">
+              <span>代码生成</span><span>项目搭建</span><span>测试迭代</span>
+            </div>
+            <div class="tool-links">
+              <a href="https://developers.openai.com/codex/" target="_blank" rel="noreferrer">Codex 官方文档 ↗</a>
+              <a href="https://developers.openai.com/codex/codex-manual.md" target="_blank" rel="noreferrer">使用手册 ↗</a>
+            </div>
+          </article>
+
+          <article class="tool-card tool-github">
+            <div class="tool-card-top">
+              <div class="tool-logo">GH</div>
+              <span class="tool-role">版本化与提交</span>
+            </div>
+            <h3>GitHub</h3>
+            <p>适合把问题、过程与成果公开展示，并用 Issue、Commit、README 留下可追溯记录。</p>
+            <div class="tool-tags">
+              <span>Issue 问题</span><span>README 说明</span><span>版本记录</span>
+            </div>
+            <div class="tool-links">
+              <a href="https://github.com/" target="_blank" rel="noreferrer">GitHub 网站 ↗</a>
+              <a href="https://docs.github.com/zh/issues/tracking-your-work-with-issues/using-issues/creating-an-issue" target="_blank" rel="noreferrer">创建 Issue 指南 ↗</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="workflow-band">
+          <div class="workflow-step">
+            <span>01</span>
+            <div><strong>DeepSeek 探索</strong><small>提出好问题</small></div>
+          </div>
+          <i class="workflow-arrow" aria-hidden="true">→</i>
+          <div class="workflow-step">
+            <span>02</span>
+            <div><strong>Codex 实现</strong><small>做出可验证原型</small></div>
+          </div>
+          <i class="workflow-arrow" aria-hidden="true">→</i>
+          <div class="workflow-step">
+            <span>03</span>
+            <div><strong>人工核验</strong><small>检查来源与局限</small></div>
+          </div>
+          <i class="workflow-arrow" aria-hidden="true">→</i>
+          <div class="workflow-step">
+            <span>04</span>
+            <div><strong>GitHub 提交</strong><small>沉淀公开作品</small></div>
+          </div>
+        </div>
+
+        <div class="prompt-lab">
+          <div class="prompt-lab-head">
+            <div>
+              <span class="section-kicker">PROMPT LAB</span>
+              <h3>可直接使用的协作提示词</h3>
+            </div>
+            <div class="prompt-tabs" role="tablist" aria-label="选择提示词">
+              <button class="active" type="button" role="tab" aria-selected="true" data-prompt="research">研究追问</button>
+              <button type="button" role="tab" aria-selected="false" data-prompt="build">项目实现</button>
+              <button type="button" role="tab" aria-selected="false" data-prompt="review">批判复盘</button>
+            </div>
+          </div>
+          <div class="prompt-content">
+            <pre id="promptText"></pre>
+            <button class="copy-button" id="copyPrompt" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"/></svg>
+              复制提示词
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section assignment-section" id="assignment" data-section>
+        <div class="section-heading split-heading">
+          <div>
+            <span class="section-kicker">03 / GITHUB ASSIGNMENT</span>
+            <h2>研究方向问题深入探讨</h2>
+          </div>
+          <p>
+            一份完整的作业应当同时包含问题、理由、方法、证据、启发和局限。填写后会自动保存在浏览器本地，
+            可导出 Markdown 或生成 GitHub Issue。
+          </p>
+        </div>
+
+        <div class="assignment-brief">
+          <div class="brief-label">ASSIGNMENT PROMPT</div>
+          <p>
+            以你的研究方向为背景，选择一个具体的 AI 应用问题。解释它为何值得研究，给出可验证的分析路径，
+            用至少两个可靠来源支撑判断，并说明技术之外的价值与风险。
+          </p>
+          <div class="brief-chips">
+            <span>问题意识</span><span>证据链</span><span>批判性思考</span><span>可复现成果</span>
+          </div>
+        </div>
+
+        <div class="assignment-layout">
+          <form class="assignment-form" id="assignmentForm">
+            <div class="form-title-row">
+              <div>
+                <span class="form-step">WORKSPACE</span>
+                <h3>研究作业工作台</h3>
+              </div>
+              <span class="save-status" id="saveStatus">自动保存已开启</span>
+            </div>
+
+            <div class="form-row two-columns">
+              <label class="field">
+                <span>研究方向</span>
+                <input id="researchField" name="researchField" type="text" placeholder="例如：地理空间智能、医学影像、智慧农业……" data-assignment>
+              </label>
+              <label class="field">
+                <span>GitHub 仓库（可选）</span>
+                <input id="githubRepo" name="githubRepo" type="text" placeholder="用户名/仓库名" data-assignment>
+              </label>
+            </div>
+
+            <label class="field">
+              <span>核心研究问题</span>
+              <input id="researchQuestion" name="researchQuestion" type="text" placeholder="AI 如何在……中改善……，同时保持……？" data-assignment>
+            </label>
+
+            <label class="field">
+              <span>问题背景与价值</span>
+              <textarea id="researchWhy" name="researchWhy" rows="4" placeholder="这个问题为什么重要？影响谁？现有方法有什么不足？" data-assignment></textarea>
+            </label>
+
+            <div class="form-row two-columns">
+              <label class="field">
+                <span>初步假设</span>
+                <textarea id="researchHypothesis" name="researchHypothesis" rows="5" placeholder="我认为……，因为……" data-assignment></textarea>
+              </label>
+              <label class="field">
+                <span>证据与来源</span>
+                <textarea id="researchEvidence" name="researchEvidence" rows="5" placeholder="列出论文、官方文档、数据或实验记录，并附链接。" data-assignment></textarea>
+              </label>
+            </div>
+
+            <div class="form-row two-columns">
+              <label class="field">
+                <span>分析与发现</span>
+                <textarea id="researchFindings" name="researchFindings" rows="5" placeholder="哪些证据支持或反驳假设？关键发现是什么？" data-assignment></textarea>
+              </label>
+              <label class="field">
+                <span>启发、局限与下一步</span>
+                <textarea id="researchReflection" name="researchReflection" rows="5" placeholder="这次探讨让我改变了什么看法？还有什么无法回答？" data-assignment></textarea>
+              </label>
+            </div>
+
+            <div class="form-actions">
+              <button class="button button-primary" id="githubIssueButton" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.1-1.46-1.1-1.46-.9-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.88 1.52 2.32 1.08 2.88.82.09-.64.35-1.08.63-1.32-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.58 9.58 0 0 1 12 6.8c.85 0 1.7.11 2.5.34 1.9-1.29 2.74-1.02 2.74-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+                生成 GitHub Issue
+              </button>
+              <button class="button button-ghost" id="exportMarkdown" type="button">导出 Markdown</button>
+              <button class="button button-quiet" id="copyMarkdown" type="button">复制全文</button>
+            </div>
+            <p class="form-hint">生成 Issue 前，请先在 GitHub 创建仓库并确认已开启 Issues。</p>
+          </form>
+
+          <aside class="assignment-side">
+            <div class="completion-card">
+              <div class="completion-ring" id="completionRing" style="--progress: 0">
+                <div>
+                  <strong id="completionPercent">0%</strong>
+                  <span>已完成</span>
+                </div>
+              </div>
+              <h3>作业完整度</h3>
+              <p>根据已填写的核心字段自动计算，不评价内容质量。</p>
+            </div>
+
+            <div class="check-card">
+              <div class="mini-heading">
+                <h3>提交前检查</h3>
+                <span id="checklistCount">0 / 5</span>
+              </div>
+              <label class="check-item">
+                <input type="checkbox" data-check="question">
+                <span>问题具体且可验证</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" data-check="sources">
+                <span>至少引用两个可靠来源</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" data-check="reasoning">
+                <span>同时写出支持与反例</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" data-check="reflection">
+                <span>说明启发、局限与下一步</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" data-check="reproducible">
+                <span>附上可复现链接或步骤</span>
+              </label>
+            </div>
+
+            <div class="github-guide">
+              <span class="section-kicker">SUBMIT IN 4 STEPS</span>
+              <h3>在 GitHub 完成提交</h3>
+              <ol>
+                <li><span>1</span>创建公开仓库，例如 <code>ai-app-notes</code></li>
+                <li><span>2</span>开启 Issues，填写上方仓库名</li>
+                <li><span>3</span>生成 Issue，检查 Markdown 格式</li>
+                <li><span>4</span>补充 README 与作品链接后提交</li>
+              </ol>
+              <a class="text-link" href="https://github.com/new" target="_blank" rel="noreferrer">创建新仓库 ↗</a>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section section-dark" id="discussion" data-section>
+        <div class="section-heading split-heading dark-heading">
+          <div>
+            <span class="section-kicker">04 / DEEP DISCUSSION</span>
+            <h2>不只回答“是什么”，继续追问“为什么”</h2>
+          </div>
+          <p>
+            以下是一次讨论范例。它不直接给结论，而是从现象、机制、证据、反例一路推进到可迁移的启发。
+          </p>
+        </div>
+
+        <div class="discussion-shell">
+          <div class="discussion-question">
+            <span>RESEARCH QUESTION</span>
+            <h3>AI 应用的价值，主要来自更强的模型，还是来自被重新设计的工作流？</h3>
+            <p>
+              如果同一个模型放进不同流程会产生不同结果，那么评价 AI 应用时就不能只看模型榜单。
+            </p>
+          </div>
+
+          <div class="discussion-tabs" role="tablist" aria-label="深入讨论层次">
+            <button class="active" role="tab" aria-selected="true" type="button" data-discussion="phenomenon">01 现象</button>
+            <button role="tab" aria-selected="false" type="button" data-discussion="mechanism">02 机制</button>
+            <button role="tab" aria-selected="false" type="button" data-discussion="evidence">03 证据</button>
+            <button role="tab" aria-selected="false" type="button" data-discussion="counter">04 反例</button>
+            <button role="tab" aria-selected="false" type="button" data-discussion="insight">05 启发</button>
+          </div>
+          <div class="discussion-panel" id="discussionPanel" aria-live="polite"></div>
+        </div>
+
+        <div class="thinking-grid">
+          <article>
+            <span>A</span>
+            <h3>把“答案”改成“证据链”</h3>
+            <p>追问信息来源、数据范围与推理步骤，区分事实、推断和个人观点。</p>
+          </article>
+          <article>
+            <span>B</span>
+            <h3>主动寻找反例</h3>
+            <p>要求 AI 给出最可能推翻假设的条件，理解方法的适用边界。</p>
+          </article>
+          <article>
+            <span>C</span>
+            <h3>把讨论变成作品</h3>
+            <p>将问题、过程、结果和反思放进仓库，让研究可检查、可复现、可继续。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="roadmap" data-section>
+        <div class="section-heading split-heading">
+          <div>
+            <span class="section-kicker">05 / SELF EXTENSION</span>
+            <h2>下一步拓展：从单点使用到系统能力</h2>
+          </div>
+          <p>
+            AI 应用学习需要同时补齐“懂原理、会搭建、能评估、可表达”四种能力。以下是四条可并行推进的路线。
+          </p>
+        </div>
+
+        <div class="roadmap-grid">
+          <article class="roadmap-card">
+            <div class="roadmap-top">
+              <span>01</span>
+              <span class="level-tag">方法层</span>
+            </div>
+            <h3>知识增强与 RAG</h3>
+            <p>学习如何切分资料、检索证据、组织上下文，并降低模型“凭空补充”的风险。</p>
+            <div class="roadmap-output"><span>阶段性产物</span><strong>一个可溯源的研究资料问答原型</strong></div>
+          </article>
+          <article class="roadmap-card">
+            <div class="roadmap-top">
+              <span>02</span>
+              <span class="level-tag">系统层</span>
+            </div>
+            <h3>智能体与工作流</h3>
+            <p>理解任务分解、工具调用、状态管理和人工审批，避免把自动化误当成自治。</p>
+            <div class="roadmap-output"><span>阶段性产物</span><strong>一个带人工检查点的小型自动化流程</strong></div>
+          </article>
+          <article class="roadmap-card">
+            <div class="roadmap-top">
+              <span>03</span>
+              <span class="level-tag">工程层</span>
+            </div>
+            <h3>评估与可观测性</h3>
+            <p>围绕真实任务设计测试集，记录准确性、稳定性、响应时间、成本与失败案例。</p>
+            <div class="roadmap-output"><span>阶段性产物</span><strong>一份 AI 应用评估表与失败案例集</strong></div>
+          </article>
+          <article class="roadmap-card">
+            <div class="roadmap-top">
+              <span>04</span>
+              <span class="level-tag">研究层</span>
+            </div>
+            <h3>领域问题与责任</h3>
+            <p>把技术指标放回专业场景，讨论可解释性、隐私、偏差、公平性与人的最终责任。</p>
+            <div class="roadmap-output"><span>阶段性产物</span><strong>一篇结合研究方向的研究问题综述</strong></div>
+          </article>
+        </div>
+
+        <div class="extension-lab">
+          <div class="extension-copy">
+            <span class="section-kicker">YOUR NEXT 4 WEEKS</span>
+            <h3>四周拓展清单</h3>
+            <p>勾选已完成任务。建议每周只推进一个可展示的小成果，把学习过程持续沉淀到同一个 GitHub 仓库。</p>
+            <div class="extension-progress">
+              <span id="extensionProgressBar"></span>
+            </div>
+            <small id="extensionProgressText">0 / 8 项已完成</small>
+          </div>
+          <div class="extension-list">
+            <label><input type="checkbox" data-roadmap="w1a"><span><b>第 1 周</b> 写出一页研究问题定义</span></label>
+            <label><input type="checkbox" data-roadmap="w1b"><span><b>第 1 周</b> 收集并标注 5 个可靠来源</span></label>
+            <label><input type="checkbox" data-roadmap="w2a"><span><b>第 2 周</b> 完成 DeepSeek 多轮追问记录</span></label>
+            <label><input type="checkbox" data-roadmap="w2b"><span><b>第 2 周</b> 用 Codex 做出最小原型</span></label>
+            <label><input type="checkbox" data-roadmap="w3a"><span><b>第 3 周</b> 设计 3 个可验证测试任务</span></label>
+            <label><input type="checkbox" data-roadmap="w3b"><span><b>第 3 周</b> 整理失败案例与反例</span></label>
+            <label><input type="checkbox" data-roadmap="w4a"><span><b>第 4 周</b> 完成 README 与演示链接</span></label>
+            <label><input type="checkbox" data-roadmap="w4b"><span><b>第 4 周</b> 提交 GitHub 并写复盘</span></label>
+          </div>
+        </div>
+
+        <div class="glossary-strip">
+          <span>继续认识</span>
+          <div>
+            <b>多模态</b><b>微调</b><b>向量数据库</b><b>MCP</b><b>模型评估</b><b>人机协同</b><b>AI 产品化</b>
+          </div>
+        </div>
+      </section>
+
+      <section class="section review-section" id="review" data-section>
+        <div class="section-heading split-heading">
+          <div>
+            <span class="section-kicker">06 / REVIEW</span>
+            <h2>用一句话完成本轮复盘</h2>
+          </div>
+          <p>
+            真正掌握一个概念，意味着能用简单语言解释它、举出例子、指出局限，并把它连接到自己的研究方向。
+          </p>
+        </div>
+
+        <div class="review-layout">
+          <div class="review-summary">
+            <div class="quote-mark">“</div>
+            <p id="summaryDisplay">人工智能应用的关键，不是拥有一个万能模型，而是围绕真实任务，把模型、数据、工具与人的判断组织成可信的工作流。</p>
+            <span>MY DEFINITION · 可编辑</span>
+          </div>
+          <div class="review-editor">
+            <label class="field">
+              <span>写下你自己的定义</span>
+              <textarea id="personalSummary" rows="6" placeholder="我认为，人工智能应用是……。它最有价值的场景是……，但需要警惕……。" data-assignment></textarea>
+            </label>
+            <div class="feynman-checks">
+              <span>费曼检查</span>
+              <label><input type="checkbox" data-review> 我能不用术语解释</label>
+              <label><input type="checkbox" data-review> 我能给出反例</label>
+              <label><input type="checkbox" data-review> 我能联系研究方向</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="source-block">
+          <div>
+            <span class="section-kicker">SOURCE LIBRARY</span>
+            <h3>一手资料入口</h3>
+          </div>
+          <div class="source-links">
+            <a href="https://developers.openai.com/codex/" target="_blank" rel="noreferrer">
+              <span>OpenAI Docs</span>
+              <strong>Codex 官方文档</strong>
+              <i>↗</i>
+            </a>
+            <a href="https://www.deepseek.com/" target="_blank" rel="noreferrer">
+              <span>DeepSeek</span>
+              <strong>官方网站</strong>
+              <i>↗</i>
+            </a>
+            <a href="https://docs.github.com/zh/issues/tracking-your-work-with-issues/using-issues/creating-an-issue" target="_blank" rel="noreferrer">
+              <span>GitHub Docs</span>
+              <strong>创建议题指南</strong>
+              <i>↗</i>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <div>
+          <span class="brand-mark small">AI</span>
+          <p>人工智能应用学习手记<br><span>理解问题，构造工具，验证价值。</span></p>
+        </div>
+        <a href="#overview">回到顶部 ↑</a>
+      </footer>
+    </main>
+  </div>
+
+  <button class="theme-toggle floating-theme" type="button" aria-label="切换深浅主题" data-theme-toggle>
+    <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
+    <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5 8.5 8.5 0 1 0 20.5 15.2Z"/></svg>
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
