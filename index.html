@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="人工智能应用学习笔记：概念、工具、研究与 GitHub 作业工作台。">
+  <meta name="description" content="人工智能应用学习笔记：核心概念、Agent Skills、工具协作与项目发布。">
   <meta name="theme-color" content="#171a16">
   <title>AI 应用学习手记 · Applied AI Notes</title>
   <link rel="stylesheet" href="styles.css">
@@ -45,34 +45,26 @@
           <span class="nav-index">03</span>
           <span>工具与链接</span>
         </a>
-        <a class="nav-link" href="#assignment">
-          <span class="nav-index">04</span>
-          <span>GitHub 作业</span>
-        </a>
         <a class="nav-link" href="#discussion">
-          <span class="nav-index">05</span>
+          <span class="nav-index">04</span>
           <span>深入讨论</span>
         </a>
         <a class="nav-link" href="#roadmap">
-          <span class="nav-index">06</span>
+          <span class="nav-index">05</span>
           <span>自主拓展</span>
         </a>
         <a class="nav-link" href="#review">
-          <span class="nav-index">07</span>
+          <span class="nav-index">06</span>
           <span>学习复盘</span>
         </a>
       </nav>
 
       <div class="sidebar-foot">
-        <div class="mini-progress-card">
-          <div class="mini-progress-copy">
-            <span>作业完成度</span>
-            <strong id="sidebarProgressText">0%</strong>
-          </div>
-          <div class="mini-progress-track">
-            <span id="sidebarProgressBar"></span>
-          </div>
-          <a href="#assignment">继续整理研究作业 <span aria-hidden="true">↗</span></a>
+        <div class="sidebar-project">
+          <span>PUBLIC PROJECT</span>
+          <strong>AI 应用学习手记</strong>
+          <p>GitHub Pages · 持续更新</p>
+          <a href="https://github.com/LuraVoyager/ai-application-learning-notes" target="_blank" rel="noreferrer">查看项目仓库 <span aria-hidden="true">↗</span></a>
         </div>
         <p>个人知识库 · v1.0<br>更新于 <span id="currentDate">2026.12</span></p>
       </div>
@@ -108,10 +100,10 @@
               开始学习
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
             </a>
-            <a class="button button-ghost" href="#assignment">打开作业工作台</a>
+            <a class="button button-ghost" href="#skillhub">查看 SkillHub 专题</a>
           </div>
           <div class="hero-meta">
-            <span><strong>07</strong> 个知识模块</span>
+            <span><strong>06</strong> 个知识模块</span>
             <span><strong>03</strong> 类核心工具</span>
             <span><strong>01</strong> 个研究闭环</span>
           </div>
@@ -487,6 +479,27 @@ license: MIT
           </div>
         </div>
 
+        <div class="release-band">
+          <div class="release-copy">
+            <span class="section-kicker">PUBLISH & VERSION</span>
+            <h3>从本地文件到公开网站</h3>
+            <p>
+              本项目使用 Git 记录版本，通过 GitHub 托管源码，再由 GitHub Pages 从 <code>main</code> 分支根目录发布。
+              每次提交都会形成可追溯版本，公开网址则作为统一的学习与展示入口。
+            </p>
+          </div>
+          <div class="release-steps">
+            <article><span>01</span><strong>本地实现</strong><p>HTML、CSS、JavaScript，无需安装依赖。</p></article>
+            <article><span>02</span><strong>Git 提交</strong><p>保存变更摘要与可回滚的版本记录。</p></article>
+            <article><span>03</span><strong>GitHub 托管</strong><p>公开源码、README 与项目预览。</p></article>
+            <article><span>04</span><strong>Pages 发布</strong><p>自动生成可直接访问的项目站点。</p></article>
+          </div>
+          <div class="release-links">
+            <a href="https://github.com/LuraVoyager/ai-application-learning-notes" target="_blank" rel="noreferrer">项目仓库 ↗</a>
+            <a href="https://luravoyager.github.io/ai-application-learning-notes/" target="_blank" rel="noreferrer">在线站点 ↗</a>
+          </div>
+        </div>
+
         <div class="prompt-lab">
           <div class="prompt-lab-head">
             <div>
@@ -510,151 +523,10 @@ license: MIT
         </div>
       </section>
 
-      <section class="section assignment-section" id="assignment" data-section>
-        <div class="section-heading split-heading">
-          <div>
-            <span class="section-kicker">04 / GITHUB ASSIGNMENT</span>
-            <h2>研究方向问题深入探讨</h2>
-          </div>
-          <p>
-            一份完整的作业应当同时包含问题、理由、方法、证据、启发和局限。填写后会自动保存在浏览器本地，
-            可导出 Markdown 或生成 GitHub Issue。
-          </p>
-        </div>
-
-        <div class="assignment-brief">
-          <div class="brief-label">ASSIGNMENT PROMPT</div>
-          <p>
-            以你的研究方向为背景，选择一个具体的 AI 应用问题。解释它为何值得研究，给出可验证的分析路径，
-            用至少两个可靠来源支撑判断，并说明技术之外的价值与风险。
-          </p>
-          <div class="brief-chips">
-            <span>问题意识</span><span>证据链</span><span>批判性思考</span><span>可复现成果</span>
-          </div>
-        </div>
-
-        <div class="assignment-layout">
-          <form class="assignment-form" id="assignmentForm">
-            <div class="form-title-row">
-              <div>
-                <span class="form-step">WORKSPACE</span>
-                <h3>研究作业工作台</h3>
-              </div>
-              <span class="save-status" id="saveStatus">自动保存已开启</span>
-            </div>
-
-            <div class="form-row two-columns">
-              <label class="field">
-                <span>研究方向</span>
-                <input id="researchField" name="researchField" type="text" placeholder="例如：地理空间智能、医学影像、智慧农业……" data-assignment>
-              </label>
-              <label class="field">
-                <span>GitHub 仓库（可选）</span>
-                <input id="githubRepo" name="githubRepo" type="text" placeholder="用户名/仓库名" data-assignment>
-              </label>
-            </div>
-
-            <label class="field">
-              <span>核心研究问题</span>
-              <input id="researchQuestion" name="researchQuestion" type="text" placeholder="AI 如何在……中改善……，同时保持……？" data-assignment>
-            </label>
-
-            <label class="field">
-              <span>问题背景与价值</span>
-              <textarea id="researchWhy" name="researchWhy" rows="4" placeholder="这个问题为什么重要？影响谁？现有方法有什么不足？" data-assignment></textarea>
-            </label>
-
-            <div class="form-row two-columns">
-              <label class="field">
-                <span>初步假设</span>
-                <textarea id="researchHypothesis" name="researchHypothesis" rows="5" placeholder="我认为……，因为……" data-assignment></textarea>
-              </label>
-              <label class="field">
-                <span>证据与来源</span>
-                <textarea id="researchEvidence" name="researchEvidence" rows="5" placeholder="列出论文、官方文档、数据或实验记录，并附链接。" data-assignment></textarea>
-              </label>
-            </div>
-
-            <div class="form-row two-columns">
-              <label class="field">
-                <span>分析与发现</span>
-                <textarea id="researchFindings" name="researchFindings" rows="5" placeholder="哪些证据支持或反驳假设？关键发现是什么？" data-assignment></textarea>
-              </label>
-              <label class="field">
-                <span>启发、局限与下一步</span>
-                <textarea id="researchReflection" name="researchReflection" rows="5" placeholder="这次探讨让我改变了什么看法？还有什么无法回答？" data-assignment></textarea>
-              </label>
-            </div>
-
-            <div class="form-actions">
-              <button class="button button-primary" id="githubIssueButton" type="button">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.1-1.46-1.1-1.46-.9-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.88 1.52 2.32 1.08 2.88.82.09-.64.35-1.08.63-1.32-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.58 9.58 0 0 1 12 6.8c.85 0 1.7.11 2.5.34 1.9-1.29 2.74-1.02 2.74-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
-                生成 GitHub Issue
-              </button>
-              <button class="button button-ghost" id="exportMarkdown" type="button">导出 Markdown</button>
-              <button class="button button-quiet" id="copyMarkdown" type="button">复制全文</button>
-            </div>
-            <p class="form-hint">生成 Issue 前，请先在 GitHub 创建仓库并确认已开启 Issues。</p>
-          </form>
-
-          <aside class="assignment-side">
-            <div class="completion-card">
-              <div class="completion-ring" id="completionRing" style="--progress: 0">
-                <div>
-                  <strong id="completionPercent">0%</strong>
-                  <span>已完成</span>
-                </div>
-              </div>
-              <h3>作业完整度</h3>
-              <p>根据已填写的核心字段自动计算，不评价内容质量。</p>
-            </div>
-
-            <div class="check-card">
-              <div class="mini-heading">
-                <h3>提交前检查</h3>
-                <span id="checklistCount">0 / 5</span>
-              </div>
-              <label class="check-item">
-                <input type="checkbox" data-check="question">
-                <span>问题具体且可验证</span>
-              </label>
-              <label class="check-item">
-                <input type="checkbox" data-check="sources">
-                <span>至少引用两个可靠来源</span>
-              </label>
-              <label class="check-item">
-                <input type="checkbox" data-check="reasoning">
-                <span>同时写出支持与反例</span>
-              </label>
-              <label class="check-item">
-                <input type="checkbox" data-check="reflection">
-                <span>说明启发、局限与下一步</span>
-              </label>
-              <label class="check-item">
-                <input type="checkbox" data-check="reproducible">
-                <span>附上可复现链接或步骤</span>
-              </label>
-            </div>
-
-            <div class="github-guide">
-              <span class="section-kicker">SUBMIT IN 4 STEPS</span>
-              <h3>在 GitHub 完成提交</h3>
-              <ol>
-                <li><span>1</span>创建公开仓库，例如 <code>ai-app-notes</code></li>
-                <li><span>2</span>开启 Issues，填写上方仓库名</li>
-                <li><span>3</span>生成 Issue，检查 Markdown 格式</li>
-                <li><span>4</span>补充 README 与作品链接后提交</li>
-              </ol>
-              <a class="text-link" href="https://github.com/new" target="_blank" rel="noreferrer">创建新仓库 ↗</a>
-            </div>
-          </aside>
-        </div>
-      </section>
-
       <section class="section section-dark" id="discussion" data-section>
         <div class="section-heading split-heading dark-heading">
           <div>
-            <span class="section-kicker">05 / DEEP DISCUSSION</span>
+            <span class="section-kicker">04 / DEEP DISCUSSION</span>
             <h2>不只回答“是什么”，继续追问“为什么”</h2>
           </div>
           <p>
@@ -703,7 +575,7 @@ license: MIT
       <section class="section" id="roadmap" data-section>
         <div class="section-heading split-heading">
           <div>
-            <span class="section-kicker">06 / SELF EXTENSION</span>
+            <span class="section-kicker">05 / SELF EXTENSION</span>
             <h2>下一步拓展：从单点使用到系统能力</h2>
           </div>
           <p>
@@ -750,25 +622,18 @@ license: MIT
           </article>
         </div>
 
-        <div class="extension-lab">
+        <div class="extension-lab static-extension">
           <div class="extension-copy">
-            <span class="section-kicker">YOUR NEXT 4 WEEKS</span>
-            <h3>四周拓展清单</h3>
-            <p>勾选已完成任务。建议每周只推进一个可展示的小成果，把学习过程持续沉淀到同一个 GitHub 仓库。</p>
-            <div class="extension-progress">
-              <span id="extensionProgressBar"></span>
-            </div>
-            <small id="extensionProgressText">0 / 8 项已完成</small>
+            <span class="section-kicker">LEARNING LOOP</span>
+            <h3>从一个问题走到公开作品</h3>
+            <p>以下流程是本站建议的完整学习闭环。每一步都产生可检查的静态成果，不需要在页面中填写表单。</p>
           </div>
-          <div class="extension-list">
-            <label><input type="checkbox" data-roadmap="w1a"><span><b>第 1 周</b> 写出一页研究问题定义</span></label>
-            <label><input type="checkbox" data-roadmap="w1b"><span><b>第 1 周</b> 收集并标注 5 个可靠来源</span></label>
-            <label><input type="checkbox" data-roadmap="w2a"><span><b>第 2 周</b> 完成 DeepSeek 多轮追问记录</span></label>
-            <label><input type="checkbox" data-roadmap="w2b"><span><b>第 2 周</b> 用 Codex 做出最小原型</span></label>
-            <label><input type="checkbox" data-roadmap="w3a"><span><b>第 3 周</b> 设计 3 个可验证测试任务</span></label>
-            <label><input type="checkbox" data-roadmap="w3b"><span><b>第 3 周</b> 整理失败案例与反例</span></label>
-            <label><input type="checkbox" data-roadmap="w4a"><span><b>第 4 周</b> 完成 README 与演示链接</span></label>
-            <label><input type="checkbox" data-roadmap="w4b"><span><b>第 4 周</b> 提交 GitHub 并写复盘</span></label>
+          <div class="static-steps">
+            <article><span>01</span><div><b>定义问题</b><p>明确使用者、任务、成功标准与失败代价。</p></div></article>
+            <article><span>02</span><div><b>收集证据</b><p>使用官方文档、真实数据和可追溯来源。</p></div></article>
+            <article><span>03</span><div><b>制作原型</b><p>用最小实现验证核心流程，而不是堆叠功能。</p></div></article>
+            <article><span>04</span><div><b>测试评估</b><p>记录成功率、失败类型、成本和人工修改量。</p></div></article>
+            <article><span>05</span><div><b>发布复盘</b><p>沉淀 README、版本记录、限制与下一步。</p></div></article>
           </div>
         </div>
 
@@ -783,7 +648,7 @@ license: MIT
       <section class="section review-section" id="review" data-section>
         <div class="section-heading split-heading">
           <div>
-            <span class="section-kicker">07 / REVIEW</span>
+            <span class="section-kicker">06 / REVIEW</span>
             <h2>用一句话完成本轮复盘</h2>
           </div>
           <p>
@@ -795,18 +660,15 @@ license: MIT
           <div class="review-summary">
             <div class="quote-mark">“</div>
             <p id="summaryDisplay">人工智能应用的关键，不是拥有一个万能模型，而是围绕真实任务，把模型、数据、工具与人的判断组织成可信的工作流。</p>
-            <span>MY DEFINITION · 可编辑</span>
+            <span>CORE DEFINITION · 静态总结</span>
           </div>
-          <div class="review-editor">
-            <label class="field">
-              <span>写下你自己的定义</span>
-              <textarea id="personalSummary" rows="6" placeholder="我认为，人工智能应用是……。它最有价值的场景是……，但需要警惕……。" data-assignment></textarea>
-            </label>
-            <div class="feynman-checks">
-              <span>费曼检查</span>
-              <label><input type="checkbox" data-review> 我能不用术语解释</label>
-              <label><input type="checkbox" data-review> 我能给出反例</label>
-              <label><input type="checkbox" data-review> 我能联系研究方向</label>
+          <div class="review-editor review-static">
+            <span class="section-kicker">THREE CHECKS</span>
+            <h3>用一个问题检验是否真正理解</h3>
+            <div class="review-points">
+              <article><b>01</b><span><strong>能解释</strong>不用术语也能说清它解决什么问题。</span></article>
+              <article><b>02</b><span><strong>能举反例</strong>说明它在哪些条件下会失败。</span></article>
+              <article><b>03</b><span><strong>能落地</strong>把它连接到真实任务与验证方法。</span></article>
             </div>
           </div>
         </div>

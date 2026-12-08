@@ -856,9 +856,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initConcepts();
   initPromptLab();
   initDiscussion();
-  initAssignment();
-  initRoadmap();
-  initReviewChecks();
   initReveal();
   initDate();
 });

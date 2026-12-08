@@ -332,6 +332,48 @@ svg {
   color: var(--lime);
 }
 
+.sidebar-project {
+  padding: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.sidebar-project > span {
+  display: block;
+  color: var(--blue);
+  font-family: var(--font-mono);
+  font-size: 7px;
+  letter-spacing: 0.1em;
+}
+
+.sidebar-project strong {
+  display: block;
+  margin-top: 8px;
+  color: var(--always-light);
+  font-size: 13px;
+}
+
+.sidebar-project p {
+  margin: 3px 0 11px;
+  color: rgba(244, 242, 234, 0.4);
+  font-size: 9px;
+}
+
+.sidebar-project a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--always-light);
+  font-size: 9px;
+}
+
+.sidebar-project a span {
+  color: var(--lime);
+}
+
 .sidebar-foot > p {
   margin: 18px 3px 0;
   color: rgba(244, 242, 234, 0.32);
@@ -1648,6 +1690,81 @@ main {
   font-style: normal;
 }
 
+.release-band {
+  display: grid;
+  margin-top: 20px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at 92% 0%, rgba(96, 124, 255, 0.13), transparent 32%),
+    var(--card);
+  grid-template-columns: minmax(220px, 0.72fr) minmax(0, 1.28fr);
+  gap: 26px 34px;
+}
+
+.release-copy h3 {
+  margin: 8px 0 10px;
+  font-size: 24px;
+  letter-spacing: -0.04em;
+}
+
+.release-copy p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+.release-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.release-steps article {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--paper);
+}
+
+.release-steps article > span {
+  color: var(--blue);
+  font-family: var(--font-mono);
+  font-size: 8px;
+}
+
+.release-steps strong {
+  display: block;
+  margin-top: 5px;
+  font-size: 10px;
+}
+
+.release-steps p {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.65;
+}
+
+.release-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  grid-column: 1 / -1;
+  padding-top: 17px;
+  border-top: 1px solid var(--line);
+}
+
+.release-links a {
+  padding: 7px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--blue);
+  font-size: 9px;
+}
+
 .prompt-lab {
   margin-top: 55px;
 }
@@ -2427,6 +2544,44 @@ input[type="checkbox"] {
   font-weight: 500;
 }
 
+.static-steps {
+  display: grid;
+  padding: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.static-steps article {
+  display: flex;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+}
+
+.static-steps article:last-child {
+  grid-column: 1 / -1;
+}
+
+.static-steps article > span {
+  color: var(--blue);
+  font-family: var(--font-mono);
+  font-size: 8px;
+}
+
+.static-steps b {
+  display: block;
+  font-size: 10px;
+}
+
+.static-steps p {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.6;
+}
+
 .glossary-strip {
   display: flex;
   align-items: center;
@@ -2528,6 +2683,46 @@ input[type="checkbox"] {
   justify-content: center;
   flex-direction: column;
   padding: 38px;
+}
+
+.review-static h3 {
+  margin: 10px 0 22px;
+  font-size: 24px;
+  letter-spacing: -0.04em;
+}
+
+.review-points {
+  display: grid;
+  gap: 9px;
+}
+
+.review-points article {
+  display: grid;
+  align-items: start;
+  padding: 13px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 10px;
+}
+
+.review-points article > b {
+  color: var(--blue);
+  font-family: var(--font-mono);
+  font-size: 9px;
+}
+
+.review-points article > span {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.review-points strong {
+  display: block;
+  color: var(--ink);
+  font-size: 10px;
 }
 
 .feynman-checks {
@@ -2712,20 +2907,31 @@ input[type="checkbox"] {
 @media (max-width: 1080px) {
   .skillhub-layout,
   .skillhub-detail,
-  .skillhub-publish {
+  .skillhub-publish,
+  .release-band {
     grid-template-columns: 1fr;
   }
 
   .skillhub-definition {
     min-height: 390px;
   }
+
+  .release-links {
+    grid-column: 1;
+  }
 }
 
 @media (max-width: 620px) {
   .skillhub-steps,
   .skill-publish-steps,
-  .skill-role-grid {
+  .skill-role-grid,
+  .release-steps,
+  .static-steps {
     grid-template-columns: 1fr;
+  }
+
+  .static-steps article:last-child {
+    grid-column: auto;
   }
 
   .skillhub-definition {
